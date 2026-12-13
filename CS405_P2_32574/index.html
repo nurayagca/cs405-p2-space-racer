@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>CS405 Project 2 — Space Racer</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #fff;
+               font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  canvas { display: block; outline: none; }
+  .box { background: rgba(4, 8, 20, .62); border: 1px solid rgba(120, 170, 255, .35); border-radius: 6px; }
+  #hud { position: fixed; left: 12px; top: 12px; padding: 8px 12px; font: 15px/1.5 Consolas, Menlo, monospace; min-width: 250px; }
+  #hud .lives { color: #ff5a6e; font-size: 20px; letter-spacing: 3px; }
+  #hud .big { font-size: 22px; font-weight: 700; color: #9fe8ff; }
+  #info { position: fixed; left: 12px; bottom: 10px; padding: 4px 10px; font: 12px Consolas, Menlo, monospace; color: #bcd; }
+  #keys { position: fixed; right: 12px; bottom: 10px; padding: 4px 10px; font-size: 12px; color: #dde; max-width: 60%; text-align: right; }
+  #banner { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); padding: 6px 16px; font-weight: 700;
+            letter-spacing: 1px; display: none; }
+  #screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  #screen .card { padding: 26px 36px; max-width: 640px; text-align: center; }
+  #screen h1 { margin: 0 0 6px; font-size: 40px; letter-spacing: 2px; color: #9fe8ff; }
+  #screen h2 { margin: 0 0 14px; font-size: 18px; font-weight: 400; color: #cfd8ee; }
+  #screen table { margin: 10px auto; border-collapse: collapse; font-size: 15px; text-align: left; }
+  #screen td { padding: 2px 10px; } #screen td:first-child { color: #ffd27a; font-weight: 700; text-align: right; }
+  #screen .go { margin-top: 14px; font-size: 18px; color: #fff; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+  #err { position: fixed; inset: 20px; color: #fdd; background: rgba(60,0,0,.92); padding: 16px; font: 13px Menlo, monospace;
+         white-space: pre-wrap; display: none; border-radius: 8px; z-index: 9; }
+</style>
+<!-- three.js r187 is bundled in ./vendor (no internet, no npm); the import map tells the browser where 'three' is -->
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three.webgpu.js",
+    "three/webgpu": "./vendor/three.webgpu.js",
+    "three/tsl": "./vendor/three.tsl.js",
+    "three/addons/": "./vendor/addons/"
+} }
+</script>
+</head>
+<body>
+<div id="hud" class="box"></div>
+<div id="banner" class="box"></div>
+<div id="screen"></div>
+<div id="info" class="box"></div>
+<div id="keys" class="box"></div>
+<div id="err"></div>
+<script>
+  const fail = e => { const el = document.getElementById('err'); el.style.display = 'block'; el.textContent += (e && (e.stack || e.message || e)) + '\n'; };
+  addEventListener('error', e => fail(e.error || e.message));
+  addEventListener('unhandledrejection', e => fail(e.reason));
+  if (location.protocol === 'file:') fail('Serve this folder over http (ES modules do not load from file://):\n  python -m http.server 8000   then open http://localhost:8000');
+  else import('./src/main.js').catch(fail);
+</script>
+</body>
+</html>
